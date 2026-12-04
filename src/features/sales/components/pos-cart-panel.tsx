@@ -63,7 +63,7 @@ export default function PosCartPanel({ lines, onIncrease, onDecrease, onRemove, 
         </ul>
       )}
       <div aria-live="polite" className="flex flex-wrap items-center justify-between gap-2 border-t border-border bg-primary-soft px-4 py-4 sm:px-5">
-        <span className="font-semibold text-heading">Estimated total</span>
+        <span className="font-semibold text-heading">Estimated subtotal</span>
         <strong className="text-xl font-semibold tabular-nums text-primary">{formatPosTotal(getPosTotal(lines))}</strong>
       </div>
       {children}

@@ -9,6 +9,7 @@ import { formatMmk, formatUtcDateTime } from '../../../utils/format'
 import { useSessionQuery } from '../../auth/auth.queries'
 import { isSaleReferenceId } from '../sales.filters'
 import { useSaleQuery } from '../sales.queries'
+import SaleReturnableItems from '../components/sale-returnable-items'
 
 export default function SaleDetailPage() {
   const { id = '' } = useParams()
@@ -31,13 +32,16 @@ export default function SaleDetailPage() {
       content = <ErrorState title="Unable to load receipt" onRetry={() => void query.refetch()} isRetrying={query.isFetching} />
     }
   } else {
-    const { saleNo, cashierName, completedAt, payment, items, subtotal, totalPayable } = query.data
+    const { saleNo, cashierName, completedAt, payment, items, subtotal, totalPayable, customerId, customerName, memberNo, loyaltyRedeemedPoints, loyaltyRedeemedValue, loyaltyEarnedPoints } = query.data
     const showCosts = user?.role === 'OWNER' && items.some((item) => item.unitCostSnapshot !== undefined)
     content = (
       <div className="space-y-6">
         <section aria-labelledby="receipt-number" className="rounded-panel border border-border bg-surface p-4 sm:p-6">
           <h2 id="receipt-number" className="text-lg font-semibold wrap-anywhere text-heading">{saleNo}</h2>
           <dl className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div><dt className="text-sm text-muted">Customer</dt><dd className="mt-1 font-medium">{customerId ? customerName ?? 'Member' : 'Walk-in'}{memberNo && <span className="mt-1 block text-xs text-muted">{memberNo}</span>}</dd></div>
+            <div><dt className="text-sm text-muted">Redeemed points</dt><dd className="mt-1 tabular-nums">{loyaltyRedeemedPoints.toLocaleString('en-US')} points ({formatMmk(loyaltyRedeemedValue)})</dd></div>
+            <div><dt className="text-sm text-muted">Earned points</dt><dd className="mt-1 tabular-nums">{loyaltyEarnedPoints.toLocaleString('en-US')}</dd></div>
             <div><dt className="text-sm text-muted">Cashier</dt><dd className="mt-1 font-medium wrap-anywhere">{cashierName}</dd></div>
             <div><dt className="text-sm text-muted">Completed at (UTC)</dt><dd className="mt-1 font-medium"><time dateTime={completedAt}>{formatUtcDateTime(completedAt)}</time></dd></div>
             <div><dt className="text-sm text-muted">Subtotal</dt><dd className="mt-1 tabular-nums">{formatMmk(subtotal)}</dd></div>
@@ -78,6 +82,8 @@ export default function SaleDetailPage() {
           )}
         </section>
 
+        <SaleReturnableItems key={id} saleId={id} />
+
         <section aria-labelledby="receipt-payment" className="rounded-panel border border-border bg-surface p-4 sm:p-6">
           <h2 id="receipt-payment" className="text-base font-semibold text-heading">Payment</h2>
           {payment ? (
@@ -94,7 +100,7 @@ export default function SaleDetailPage() {
               )}
             </dl>
           ) : (
-            <p className="mt-2 text-sm text-muted">No payment recorded</p>
+            <p className="mt-2 text-sm text-muted">No money payment recorded</p>
           )}
         </section>
       </div>

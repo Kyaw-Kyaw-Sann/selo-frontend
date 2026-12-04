@@ -48,7 +48,16 @@ export type SaleItem = {
   unitCostSnapshot?: string
 }
 
-export type SaleDetail = SaleSummary & {
+export type SaleLoyalty = {
+  customerId: string | null
+  loyaltyRedeemedPoints: number
+  loyaltyRedeemedValue: string
+  loyaltyEarnedPoints: number
+}
+
+export type SaleDetail = SaleSummary & SaleLoyalty & {
+  customerName: string | null
+  memberNo: string | null
   cashierId: string
   cashierName: string
   createdAt: string
@@ -62,16 +71,38 @@ export type SaleDetail = SaleSummary & {
 
 export type CreateSaleInput = {
   idempotencyKey: string
+  customerId?: string | null
+  loyaltyRedeemedPoints?: number
   items: {
     // Product detail ထဲက units[].id ကို ပို့သည်။
     productUnitId: string
     quantity: number
   }[]
-  payment:
+  payment?:
+    | null
     | { method: 'CASH'; tenderedAmount: string }
     | { method: 'QR'; manuallyConfirmed: true; referenceNo?: string | null }
 }
 
-export type SaleCheckoutResult = SaleSummary & {
-  payment: SalePayment
+export type SaleCheckoutResult = SaleSummary & SaleLoyalty & {
+  payment: SalePayment | null
+}
+
+export type ReturnableSaleItem = {
+  saleItemId: string
+  productId: string
+  productUnitId: string
+  productName: string
+  unitName: string
+  conversionFactor: number
+  unitPrice: string
+  soldQuantity: number
+  returnedQuantity: number
+  returnableQuantity: number
+}
+
+export type ReturnableSaleItems = {
+  saleId: string
+  saleNo: string
+  items: ReturnableSaleItem[]
 }

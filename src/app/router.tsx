@@ -19,6 +19,14 @@ import SalesPage from "../features/sales/pages/sales-page";
 import SaleDetailPage from "../features/sales/pages/sale-detail-page";
 import PosPage from "../features/sales/pages/pos-page";
 import StaffPage from "../features/users/pages/staff-page";
+import CustomersPage from "../features/customers/pages/customers-page";
+import CustomerDetailPage from "../features/customers/pages/customer-detail-page";
+
+import NewReturnPage from "../features/returns/pages/new-return-page";
+
+import ReturnsPage from "../features/returns/pages/returns-page";
+
+import ReturnDetailPage from "../features/returns/pages/return-detail-page";
 
 export default function AppRouter() {
   return (
@@ -32,7 +40,12 @@ export default function AppRouter() {
           <Route path="products/:id" element={<ProductDetailPage />} />
           <Route path="inventory" element={<InventoryPage />} />
           <Route path="sales" element={<SalesPage />} />
+          <Route path="returns" element={<ReturnsPage />} />
+          <Route path="returns/:id" element={<ReturnDetailPage />} />
+          <Route path="customers" element={<CustomersPage />} />
+          <Route path="customers/:id" element={<CustomerDetailPage />} />
           <Route path="sales/:id" element={<SaleDetailPage />} />
+          <Route path="sales/:id/return" element={<NewReturnPage />} />
           <Route element={<OwnerGuard />}>
             <Route path="staff" element={<StaffPage />} />
             <Route path="purchases" element={<PurchasesPage />} />

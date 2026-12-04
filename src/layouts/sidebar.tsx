@@ -1,4 +1,4 @@
-import { Boxes, FolderTree, Package, Receipt, Ruler, ScanBarcode, ShoppingCart, Truck, Users } from "lucide-react";
+import { Boxes, FolderTree, Package, Receipt, Ruler, ScanBarcode, ShoppingCart, Truck, Undo2, Users } from "lucide-react";
 import { Link, NavLink } from "react-router-dom";
 import { useSessionQuery } from "../features/auth/auth.queries";
 import SidebarAccount from "./sidebar-account";
@@ -10,6 +10,8 @@ const managementLinks = [
   { to: "/inventory", label: "Inventory", icon: Boxes },
   { to: "/pos", label: "POS", icon: ScanBarcode },
   { to: "/sales", label: "Sales history", icon: Receipt },
+  { to: "/returns", label: "Returns", icon: Undo2 },
+  { to: "/customers", label: "Customers", icon: Users },
   { to: "/staff", label: "Staff", icon: Users, ownerOnly: true },
 ];
 

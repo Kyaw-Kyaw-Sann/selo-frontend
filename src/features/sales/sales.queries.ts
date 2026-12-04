@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { isAxiosError } from 'axios'
 import { sessionQueryKey } from '../auth/auth.queries'
 import type { AuthUser } from '../auth/auth.types'
-import { createSale, getSale, getSales } from './sales.api'
+import { createSale, getReturnableSaleItems, getSale, getSales } from './sales.api'
 import type { SalesListParams } from './sales.types'
 
 function useSalesRead() {
@@ -42,4 +42,13 @@ export function useSaleQuery(id: string, user: AuthUser | null | undefined) {
 
 export function useCreateSaleMutation() {
   return useMutation({ mutationFn: createSale, retry: false })
+}
+
+export function useReturnableSaleItemsQuery(id: string) {
+  const read = useSalesRead()
+  return useQuery({
+    queryKey: ['sales', 'returnable-items', id],
+    enabled: Boolean(id),
+    queryFn: ({ signal }) => read(() => getReturnableSaleItems(id, signal)),
+  })
 }

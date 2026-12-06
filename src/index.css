@@ -52,3 +52,29 @@ body {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }
+
+/* Apply the same palette to page, table, sidebar, and dialog scrollbars. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #b8bfbb #f2f5f3;
+}
+
+/* Fallback for browsers without the standard scrollbar-color property. */
+@supports not (scrollbar-color: auto) {
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background-color: #f2f5f3;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: #b8bfbb;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: #929c96;
+  }
+}

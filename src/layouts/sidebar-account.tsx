@@ -25,10 +25,19 @@ export default function SidebarAccount({ user }: { user: AuthUser }) {
     <div className="shrink-0 border-t border-border px-4 py-3">
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
-          <p className="truncate text-sm leading-5 font-semibold text-heading" title={user.name}>{user.name}</p>
+          <p
+            className="truncate text-sm leading-5 font-semibold text-heading"
+            title={user.name}
+          >
+            {user.name}
+          </p>
           <div className="flex items-center gap-1.5 text-xs leading-5 text-muted">
-            <span className="truncate" title={`@${user.username}`}>@{user.username}</span>
-            <span className="shrink-0">{user.role === "OWNER" ? "· Owner" : "· Cashier"}</span>
+            <span className="truncate" title={`@${user.username}`}>
+              @{user.username}
+            </span>
+            <span className="shrink-0">
+              {user.role === "OWNER" ? "· Owner" : "· Cashier"}
+            </span>
           </div>
         </div>
         <button
@@ -40,7 +49,9 @@ export default function SidebarAccount({ user }: { user: AuthUser }) {
           className="inline-flex min-h-10 shrink-0 items-center justify-center gap-2 rounded-control border border-input-border px-3 text-sm font-medium text-body hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-60 md:size-10 md:px-0"
         >
           <LogOut size={16} aria-hidden="true" />
-          <span className="md:hidden">{logoutMutation.isPending ? "Signing out…" : "Sign out"}</span>
+          <span className="md:hidden">
+            {logoutMutation.isPending ? "Signing out…" : "Sign out"}
+          </span>
         </button>
       </div>
       {logoutMutation.isError && (

@@ -1,3 +1,4 @@
+import DashboardPage from '../features/dashboard/pages/dashboard-page'
 import { Link, Navigate, Route, Routes } from "react-router-dom";
 import AdminLayout from "../layouts/admin-layout";
 import ProductsPage from "../features/products/pages/products-page";
@@ -27,6 +28,15 @@ import NewReturnPage from "../features/returns/pages/new-return-page";
 import ReturnsPage from "../features/returns/pages/returns-page";
 
 import ReturnDetailPage from "../features/returns/pages/return-detail-page";
+import SalesReportPage from "../features/reports/pages/sales-report-page.tsx";
+
+import ProductReportPage from "../features/reports/pages/product-report-page";
+
+import PaymentReportPage from "../features/reports/pages/payment-report-page";
+
+import InventoryReportPage from "../features/reports/pages/inventory-report-page";
+
+import CashierReportPage from "../features/reports/pages/cashier-report-page";
 
 export default function AppRouter() {
   return (
@@ -35,7 +45,8 @@ export default function AppRouter() {
       <Route element={<AuthGuard />}>
         <Route path="pos" element={<PosPage />} />
         <Route element={<AdminLayout />}>
-          <Route index element={<Navigate to="/products" replace />} />
+          <Route index element={<Navigate to="/dashboard" replace />} />
+          <Route path="dashboard" element={<DashboardPage />} />
           <Route path="products" element={<ProductsPage />} />
           <Route path="products/:id" element={<ProductDetailPage />} />
           <Route path="inventory" element={<InventoryPage />} />
@@ -55,7 +66,13 @@ export default function AppRouter() {
             <Route path="suppliers" element={<SuppliersPage />} />
             <Route path="products/new" element={<CreateProductPage />} />
             <Route path="products/:id/edit" element={<EditProductPage />} />
-          </Route>
+            {/* <Route path="reports" element={<SalesReportPage />} /> */}
+            <Route path="reports" element={<SalesReportPage />} />
+            <Route path="reports/products" element={<ProductReportPage />} />
+            <Route path="reports/payments" element={<PaymentReportPage />} />
+            <Route path="reports/inventory" element={<InventoryReportPage />} />
+            <Route path="reports/cashiers" element={<CashierReportPage />} />
+           </Route>
           <Route path="units" element={<UnitsPage />} />
           <Route path="categories" element={<CategoriesPage />} />
           <Route

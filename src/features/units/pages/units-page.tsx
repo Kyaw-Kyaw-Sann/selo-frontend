@@ -84,7 +84,12 @@ export default function UnitsPage() {
             }
           />
         ) : (
-          <div role="region" aria-label="Units table" tabIndex={0} className="overflow-x-auto rounded-panel border border-border bg-surface">
+          <div
+            role="region"
+            aria-label="Units table"
+            tabIndex={0}
+            className="overflow-x-auto rounded-panel border border-border bg-surface"
+          >
             <table className="w-full min-w-[600px] text-left text-sm">
               <thead className="border-b border-border bg-surface-muted text-xs whitespace-nowrap text-muted">
                 <tr>
@@ -98,7 +103,10 @@ export default function UnitsPage() {
                     Status
                   </th>
                   {user?.role === "OWNER" && (
-                    <th scope="col" className="px-4 py-3 text-right font-semibold">
+                    <th
+                      scope="col"
+                      className="px-4 py-3 text-right font-semibold"
+                    >
                       Actions
                     </th>
                   )}
@@ -108,12 +116,17 @@ export default function UnitsPage() {
               <tbody className="divide-y divide-border">
                 {units.map((unit) => (
                   <tr key={unit.id} className="hover:bg-surface-muted/40">
-                    <th scope="row" className="min-w-48 px-4 py-2.5 font-semibold text-heading">
+                    <th
+                      scope="row"
+                      className="min-w-48 px-4 py-2.5 font-semibold text-heading"
+                    >
                       {unit.name}
                     </th>
-                    <td className="px-4 py-2.5 font-mono text-xs">{unit.code}</td>
+                    <td className="px-4 py-2.5 font-mono text-xs">
+                      {unit.code}
+                    </td>
                     <td className="px-4 py-2.5">
-                      <Badge tone={unit.isActive ? 'success' : 'neutral'}>
+                      <Badge tone={unit.isActive ? "success" : "neutral"}>
                         {unit.isActive ? "Active" : "Inactive"}
                       </Badge>
                     </td>
@@ -130,11 +143,11 @@ export default function UnitsPage() {
                           </button>
                           <button
                             type="button"
-                            aria-label={`${unit.isActive ? 'Deactivate' : 'Activate'} ${unit.name}`}
+                            aria-label={`${unit.isActive ? "Deactivate" : "Activate"} ${unit.name}`}
                             onClick={() => setStatusUnit(unit)}
-                            className={`min-h-8 rounded-control px-2.5 py-1.5 text-xs font-medium ${unit.isActive ? 'text-danger hover:bg-danger-soft' : 'text-primary hover:bg-primary-soft'}`}
+                            className={`min-h-8 rounded-control px-2.5 py-1.5 text-xs font-medium ${unit.isActive ? "text-danger hover:bg-danger-soft" : "text-primary hover:bg-primary-soft"}`}
                           >
-                            {unit.isActive ? 'Deactivate' : 'Activate'}
+                            {unit.isActive ? "Deactivate" : "Activate"}
                           </button>
                         </div>
                       </td>
@@ -146,7 +159,11 @@ export default function UnitsPage() {
           </div>
         )}
 
-        <Pagination pagination={pagination} onPageChange={setPage} itemLabel="units" />
+        <Pagination
+          pagination={pagination}
+          onPageChange={setPage}
+          itemLabel="units"
+        />
       </>
     );
   }
@@ -160,7 +177,10 @@ export default function UnitsPage() {
         />
 
         {user?.role === "OWNER" && (
-          <Button onClick={() => setCreateOpen(true)}><Plus size={16} aria-hidden="true" />Add unit</Button>
+          <Button onClick={() => setCreateOpen(true)}>
+            <Plus size={16} aria-hidden="true" />
+            Add unit
+          </Button>
         )}
       </div>
 
@@ -173,7 +193,11 @@ export default function UnitsPage() {
         </label>
 
         <div className="relative">
-          <Search size={17} aria-hidden="true" className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-muted" />
+          <Search
+            size={17}
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-muted"
+          />
           <Input
             id="units-search"
             type="search"
@@ -190,7 +214,7 @@ export default function UnitsPage() {
       {(createOpen || editingUnit) && user?.role === "OWNER" && (
         <UnitFormDialog
           // ရွေးထားတဲ့ unit ပြောင်းရင် form ကို initial values အသစ်နဲ့ ဖွင့်သည်။
-          key={editingUnit?.id ?? 'create'}
+          key={editingUnit?.id ?? "create"}
           unit={editingUnit ?? undefined}
           onClose={() => {
             setCreateOpen(false);

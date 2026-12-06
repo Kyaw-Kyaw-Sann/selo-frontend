@@ -27,3 +27,4 @@ AGENTS.md
 .env
 .env.*
 !.env.example
+API_REFERENCE.md

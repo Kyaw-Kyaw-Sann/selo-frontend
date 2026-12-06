@@ -51,7 +51,7 @@ export default function LoginPage() {
   const onSubmit = async (input: LoginInput) => {
     try {
       await loginMutation.mutateAsync(input);
-      navigate("/products", { replace: true });
+      navigate("/dashboard", { replace: true });
     } catch {
       // The mutation error is displayed below; keep the entered values.
     }
@@ -77,7 +77,7 @@ export default function LoginPage() {
     );
   }
 
-  if (session.data) return <Navigate to="/products" replace />;
+  if (session.data) return <Navigate to="/dashboard" replace />;
 
   return (
     <main className="flex min-h-dvh items-center justify-center px-4 py-8">
